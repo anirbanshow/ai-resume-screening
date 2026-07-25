@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+Form Submitted
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Form Submitted Successfully</h1>
+
+  <ul class="list-group mb-4">
+    <li class="list-group-item"><strong>User Name:</strong> {{ user_name }}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{ email }}</li>
+    <li class="list-group-item"><strong>Age:</strong> {{ age }}</li>
+    <li class="list-group-item"><strong>Class 10 Percentage:</strong> {{ class10_percentage }}%</li>
+    <li class="list-group-item"><strong>Class 12 Percentage:</strong> {{ class12_percentage }}%</li>
+    <li class="list-group-item"><strong>Undergraduate Course:</strong> {{ ug_course }} ({{ ug_percentage }}%)</li>
+    <li class="list-group-item"><strong>Postgraduate Course:</strong> {{ pg_course }} ({{ pg_percentage }}%)</li>
+    <li class="list-group-item">
+      <strong>Programming Languages:</strong>
+      {% if languages %}
+        {{ languages|join:", " }}
+      {% else %}
+        None selected
+      {% endif %}
+    </li>
+    <li class="list-group-item"><strong>Years of Experience:</strong> {{ experience }}</li>
+  </ul>
+
+  <a href="{% url 'form' %}" class="btn btn-primary">Submit Another</a>
+</div>
+{% endblock %}

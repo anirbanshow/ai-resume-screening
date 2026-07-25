@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Form
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Student Registration Form</h1>
+
+  <form method="post" action="{% url 'form' %}">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="user_name" class="form-label">User Name</label>
+      <input type="text" class="form-control" id="user_name" name="user_name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="age" class="form-label">Age</label>
+      <input type="number" class="form-control" id="age" name="age" min="1" max="120" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="class10_percentage" class="form-label">Class 10 Percentage</label>
+      <input type="number" class="form-control" id="class10_percentage" name="class10_percentage" min="0" max="100" step="0.01" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="class12_percentage" class="form-label">Class 12 Percentage</label>
+      <input type="number" class="form-control" id="class12_percentage" name="class12_percentage" min="0" max="100" step="0.01" required>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="ug_course" class="form-label">Undergraduate Course</label>
+        <select class="form-select" id="ug_course" name="ug_course" required>
+          <option value="" selected disabled>Select course</option>
+          <option value="B.Tech">B.Tech</option>
+          <option value="B.Sc">B.Sc</option>
+          <option value="B.Com">B.Com</option>
+          <option value="B.A">B.A</option>
+          <option value="BBA">BBA</option>
+          <option value="BCA">BCA</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="ug_percentage" class="form-label">Undergraduate Percentage</label>
+        <input type="number" class="form-control" id="ug_percentage" name="ug_percentage" min="0" max="100" step="0.01" required>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="pg_course" class="form-label">Postgraduate Course</label>
+        <select class="form-select" id="pg_course" name="pg_course" required>
+          <option value="" selected disabled>Select course</option>
+          <option value="M.Tech">M.Tech</option>
+          <option value="M.Sc">M.Sc</option>
+          <option value="M.Com">M.Com</option>
+          <option value="M.A">M.A</option>
+          <option value="MBA">MBA</option>
+          <option value="MCA">MCA</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="pg_percentage" class="form-label">Postgraduate Percentage</label>
+        <input type="number" class="form-control" id="pg_percentage" name="pg_percentage" min="0" max="100" step="0.01" required>
+      </div>
+    </div>
+
+    <fieldset class="mb-3">
+      <legend class="form-label fs-6">Programming Languages Known</legend>
+      <div class="d-flex gap-2">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Python" id="lang_python">
+            <label class="form-check-label" for="lang_python">Python</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Java" id="lang_java">
+            <label class="form-check-label" for="lang_java">Java</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="JavaScript" id="lang_javascript">
+            <label class="form-check-label" for="lang_javascript">JavaScript</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="C++" id="lang_cpp">
+            <label class="form-check-label" for="lang_cpp">C++</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="C#" id="lang_csharp">
+            <label class="form-check-label" for="lang_csharp">C#</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="PHP" id="lang_php">
+            <label class="form-check-label" for="lang_php">PHP</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="React JS" id="lang_react">
+            <label class="form-check-label" for="lang_react">React JS</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Next.js" id="lang_nextjs">
+            <label class="form-check-label" for="lang_nextjs">Next.js</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Node.js" id="lang_nodejs">
+            <label class="form-check-label" for="lang_nodejs">Node.js</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Express.js" id="lang_express">
+            <label class="form-check-label" for="lang_express">Express.js</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Nest.js" id="lang_nestjs">
+            <label class="form-check-label" for="lang_nestjs">Nest.js</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="languages" value="Django" id="lang_django">
+            <label class="form-check-label" for="lang_django">Django</label>
+          </div>
+        </div>
+    </fieldset>
+
+    <div class="mb-3">
+      <label for="experience" class="form-label">Years of Experience</label>
+      <input type="number" class="form-control" id="experience" name="experience" min="0" max="60" step="1" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+{% endblock %}
